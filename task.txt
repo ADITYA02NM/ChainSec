@@ -1,0 +1,98 @@
+═══════════════════════════════════════════════════════
+   ChainSec — Blockchain CTF Lab
+   10 Challenges · 3 Phases · 10 Flags
+═══════════════════════════════════════════════════════
+
+BEFORE STARTING:
+  1. Open terminal
+  2. cd ~/ChainSec
+  3. chmod +x run.sh start.sh stop.sh status.sh
+  4. ./run.sh
+  5. Wait for "ChainSec is READY" message
+
+RPC:    http://localhost:8545
+Chain:  ID 1337
+Tool:   cast call <CONTRACT> "getFlag(uint256)" <INDEX> --rpc-url http://localhost:8545
+
+═══════════════════════════════════════════════════════
+ PHASE 1 — Fundamentals                          [4 CTFs]
+═══════════════════════════════════════════════════════
+
+[1-1] Key Derivation
+  Difficulty: ★☆☆☆☆
+  Tools:      cast
+  Goal:       Derive Account #4's private key from the mnemonic, call getFlag(0)
+  Hint:       challenges/phase1/01-key-derivation/hint.md
+
+[1-2] Transaction Forensics
+  Difficulty: ★★☆☆☆
+  Tools:      cast, python3
+  Goal:       Find the suspicious tx, decode its calldata, call getFlag(1)
+  Hint:       challenges/phase1/02-tx-forensics/hint.md
+
+[1-3] Gas Optimizer
+  Difficulty: ★★☆☆☆
+  Tools:      cast
+  Goal:       Find the cheapest way to write to the contract, call getFlag(2)
+  Hint:       challenges/phase1/03-gas-optimizer/hint.md
+
+[1-4] Contract Reader
+  Difficulty: ★★★☆☆
+  Tools:      cast, python3
+  Goal:       Read hidden state from deployment, call getFlag(3)
+  Hint:       challenges/phase1/04-contract-reader/hint.md
+
+═══════════════════════════════════════════════════════
+ PHASE 2 — Security Audit                         [3 CTFs]
+═══════════════════════════════════════════════════════
+
+[2-1] Private Key Recovery
+  Difficulty: ★★★☆☆
+  Tools:      cast, python3
+  Goal:       Crack a hash on-chain, recover the key, call getFlag(4)
+  Hint:       challenges/phase2/05-key-recovery/hint.md
+
+[2-2] Phishing Detection
+  Difficulty: ★★★☆☆
+  Tools:      cast, forge inspect, python3
+  Goal:       Analyze the FakeToken contract, find its backdoor, call getFlag(5)
+  Hint:       challenges/phase2/06-phishing-detect/hint.md
+
+[2-3] Fund Tracing
+  Difficulty: ★★★★☆
+  Tools:      cast, python3
+  Goal:       Trace 10 ETH through 5 wallets, find the end, call getFlag(6)
+  Hint:       challenges/phase2/07-fund-tracing/hint.md
+
+═══════════════════════════════════════════════════════
+ PHASE 3 — Exploitation                           [3 CTFs]
+═══════════════════════════════════════════════════════
+
+[3-1] Reentrancy Attack
+  Difficulty: ★★★★☆
+  Tools:      forge create, cast send, Solidity
+  Goal:       Deploy attacker contract, drain the bank, call getFlag(7)
+  Hint:       challenges/phase3/08-reentrancy/hint.md
+
+[3-2] Access Control Bypass
+  Difficulty: ★★★★☆
+  Tools:      cast, forge inspect, Solidity
+  Goal:       Find the logic flaw in authorization, extract funds, call getFlag(8)
+  Hint:       challenges/phase3/09-access-control/hint.md
+
+[3-3] Flash Loan Exploit
+  Difficulty: ★★★★★
+  Tools:      forge create, forge script, Solidity
+  Goal:       Flash loan + oracle manipulation in one tx, call getFlag(9)
+  Hint:       challenges/phase3/10-flashloan/hint.md
+
+═══════════════════════════════════════════════════════
+ GETTING FLAGS:
+  cast call <CONTRACT> "getFlag(uint256)" <INDEX> --rpc-url http://localhost:8545
+  Index 0-9 = Labs 1-1 through 3-3
+═══════════════════════════════════════════════════════
+
+STOPPING:
+  ./stop.sh        — stops the blockchain
+  ./status.sh      — check if running
+  ./start.sh       — restart without reinstall
