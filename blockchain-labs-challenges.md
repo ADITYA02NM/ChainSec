@@ -383,3 +383,158 @@ Ask what this technique *can't* tell you: an address is not an identity. Tracing
 **Reset safety.** Give each student an isolated chain instance (or at least a fresh, separately funded account). Lab 7 and Lab 8 in particular go wrong if students share state.
 
 **Prerequisite chain.** Lab 4 assumes Lab 3's signature-recovery concept. Lab 9 assumes Lab 4's derivation. Lab 10 assumes Lab 6's ABI encoding. Gate them in order.
+
+---
+
+## Troubleshooting & Known Issues (Debian 13)
+
+These are real problems encountered during lab development on Debian 13 (Trixie). Documented here so instructors and students don't hit the same walls.
+
+### 1. `pip3 install` fails: "externally-managed-environment"
+
+**Symptom:**
+```
+error: externally-managed-environment
+× This environment is externally managed
+```
+
+**Cause:** Debian 13 enforces PEP 668 — Python packages installed system-wide via pip can conflict with apt-managed packages.
+
+**Fix:** Always use the `--break-system-packages` flag:
+```bash
+pip3 install --break-system-packages slither-analyzer
+pip3 install --break-system-packages mythril
+```
+
+This is safe on a dedicated lab VM. Do NOT use this flag on shared production systems.
+
+### 2. `forge: command not found` after Foundry install
+
+**Symptom:** `foundryup` completes but `forge`, `cast`, `anvil` are not found.
+
+**Cause:** Foundry installs to `~/.config/.foundry/bin` which is not in PATH by default on Debian 13.
+
+**Fix:**
+```bash
+echo 'export PATH="$HOME/.config/.foundry/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+Or run `foundryup` again after sourcing bashrc.
+
+### 3. `sgdisk: command not found` when resizing VM disk
+
+**Symptom:** Trying to resize disk with `sgdisk` returns "command not found".
+
+**Cause:** Debian 13 minimal installs don't include `sgdisk` (part of `gdisk` package).
+
+**Fix:** Use `parted` instead:
+```bash
+sudo parted -sf /dev/sda fix
+```
+
+**Critical:** The `-sf` flags must come BEFORE the device name. The correct syntax is:
+```bash
+sudo parted -sf /dev/sda fix      # ✅ CORRECT
+sudo parted /dev/sda fix -s       # ❌ WRONG — won't suppress prompts
+```
+
+For partition resize, use `fdisk` instead of `parted resizepart` (the latter doesn't suppress "partition in use" warnings):
+```bash
+sudo fdisk /dev/sda
+# d → 2 → n → 2 → accept defaults → w
+sudo resize2fs /dev/sda2
+```
+
+### 4. Disk full during security tool installation
+
+**Symptom:** `pip3 install mythril` fails with "No space left on device" after downloading 50+ dependencies.
+
+**Cause:** Mythril has a massive dependency tree (~2GB). Combined with a small VM disk, this fills up quickly.
+
+**Fix:**
+```bash
+# Free pip cache first
+pip3 cache purge --break-system-packages
+
+# Check available space
+df -h /
+
+# If still tight, skip Mythril — it's optional
+# Slither + Echidna + Foundry covers 95% of CTF needs
+```
+
+**Recommendation:** VM should have at least 40GB disk for the full lab with all tools.
+
+### 5. Contracts fail to compile with `forge build`
+
+**Symptom:** `forge build` throws import errors or "file not found" for `forge-std`.
+
+**Cause:** `forge-std` dependency not installed.
+
+**Fix:**
+```bash
+cd contracts
+forge install foundry-rs/forge-std --no-commit
+forge build --contracts src/ChainSetup.sol
+```
+
+### 6. "nonce too low" errors during setup
+
+**Symptom:** `setup.sh` fails with nonce errors when seeding transactions.
+
+**Cause:** Re-running setup on a chain that already has transactions from a previous run.
+
+**Fix:**
+```bash
+./stop.sh
+sleep 2
+./run.sh    # Fresh chain, fresh nonces
+```
+
+### 7. Anvil won't start (port 8545 already in use)
+
+**Symptom:** Anvil exits immediately or hangs.
+
+**Fix:**
+```bash
+pkill -f anvil
+sleep 2
+./run.sh
+```
+
+### 8. Lost state after reboot
+
+**Symptom:** After rebooting the VM, `./status.sh` shows no contracts or the chain is empty.
+
+**Cause:** Anvil is an in-memory blockchain. All state is lost when the process stops (including reboots).
+
+**Fix:** Just re-run the lab:
+```bash
+cd ~/ChainSec
+./run.sh    # Recompiles, redeploys, reseeds everything
+```
+
+### 9. `parted -sf` doesn't resize in-use partitions
+
+**Symptom:** `sudo parted -sf /dev/sda resizepart 2 ...` prompts "Warning: Partition /dev/sda2 is being used" even with `-sf`.
+
+**Cause:** `parted` always warns about in-use partitions regardless of flags.
+
+**Fix:** Use `fdisk` for in-use partitions (see Issue #3 above). Power off the VM first if using `parted`.
+
+### 10. Security tools: which ones to install
+
+| Tool | Purpose | Disk Space | Recommended? |
+|------|---------|------------|--------------|
+| **Foundry** (forge, cast, anvil) | Compile, deploy, interact | ~200MB | ✅ Required |
+| **Slither** | Static analysis | ~50MB | ✅ Yes |
+| **Echidna** | Fuzz testing | ~30MB | ✅ Yes |
+| **Mythril** | Symbolic execution | ~2GB | ⚠️ Optional |
+
+Minimum viable lab: **Foundry + Slither + Echidna** (~280MB)
+Full lab: add **Mythril** (~2.3GB total)
+
+---
+
+*Last updated: August 2026. Tested on Debian 13 (Trixie) amd64.*

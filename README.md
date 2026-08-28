@@ -10,35 +10,56 @@ A hands-on blockchain security training lab running on Debian 13. Boot the chain
 
 ```bash
 # Clone the repo
-git clone https://github.com/yourusername/ChainSec.git
+git clone https://github.com/ADITYA02NM/ChainSec.git
 cd ChainSec
 
 # Make scripts executable
 chmod +x run.sh start.sh stop.sh status.sh
 
-# Install prerequisites (Foundry + tools)
-# Follow the install instructions below
-
-# Start the lab
+# Start the lab (handles compile + deploy + seed)
 ./run.sh
 ```
 
-## Prerequisites (Manual Install on Debian 13)
+## Prerequisites
+
+### System (Debian 13)
 
 ```bash
-# System packages
 sudo apt update && sudo apt install -y \
-  build-essential curl wget git python3 python3-pip \
+  build-essential curl wget git \
+  python3 python3-pip python3-venv \
   nmap netcat-traditional socat jq
-
-# Foundry (Anvil, Forge, Cast)
-curl -L https://foundry.paradigm.xyz | bash
-source ~/.bashrc
-foundryup
-
-# Python blockchain tools
-pip3 install web3 eth-account
 ```
+
+### Foundry (Anvil, Forge, Cast)
+
+```bash
+curl -L https://foundry.paradigm.xyz | bash
+source ~/.bashrc        # Required — adds foundry to PATH
+foundryup
+```
+
+**If `forge` is not found after install:**
+```bash
+echo 'export PATH="$HOME/.config/.foundry/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+### Security Tools (Optional but Recommended)
+
+```bash
+# Slither — static analyzer
+pip3 install --break-system-packages slither-analyzer
+
+# Echidna — fuzzer
+wget -q https://github.com/crytic/echidna/releases/latest/download/echidna -O /tmp/echidna
+chmod +x /tmp/echidna && sudo mv /tmp/echidna /usr/local/bin/echidna
+
+# Mythril — optional, heavy (~2GB disk)
+pip3 install --break-system-packages mythril
+```
+
+> **Debian 13 note:** Every `pip3 install` needs `--break-system-packages` (PEP 668). This is normal on Debian 13.
 
 ## Architecture
 
@@ -47,10 +68,8 @@ Debian 13 Machine
 ├── Anvil (Foundry)     — Local Ethereum node, port 8545
 ├── ChainSetup.sol      — Master contract with 10 flags
 ├── FakeToken.sol       — Malicious token for Lab 2-2
-├── Attacker.sol        — Deployed by student for Lab 3-1
-├── FlashAttacker.sol   — Deployed by student for Lab 3-3
 ├── cast / forge        — CLI tools for chain interaction
-└── python3 + web3      — Scripting and analysis
+└── python3             — Scripting and analysis
 ```
 
 ## The 10 CTFs
@@ -91,7 +110,7 @@ cast call $CONTRACT "getFlag(uint256)" <INDEX> --rpc-url http://localhost:8545
 | `./run.sh` | Start everything: Anvil + deploy contracts + show info |
 | `./start.sh` | Restart without reinstall |
 | `./stop.sh` | Stop the blockchain |
-| `./status.sh` | Check if running |
+| `./status.sh` | Health check |
 
 ## Files
 
@@ -117,6 +136,8 @@ ChainSec/
 │   └── phase3/                     # 3 hint files
 ├── solve.md                        # Walkthrough guide
 ├── report.md                       # Submission template
+├── SETUP.md                        # Detailed setup guide
+├── blockchain-labs-challenges.md   # Full curriculum (385 lines)
 └── README.md                       # This file
 ```
 
