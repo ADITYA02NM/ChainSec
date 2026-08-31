@@ -1,21 +1,23 @@
-# ChainSec
+# Dependencies
+node_modules/
 
-Blockchain Security CTF Lab
+# Hardhat artifacts
+artifacts/
+cache/
+typechain-types/
 
-## About
-10 CTF challenges across 3 phases covering blockchain security fundamentals, operational security, and smart contract exploitation.
+# Environment
+.env
+.env.local
 
-## Quick Start
-```bash
-chmod +x run.sh start.sh stop.sh status.sh
-./run.sh
-```
+# OS
+.DS_Store
+Thumbs.db
 
-## Prerequisites
-- Debian 13
-- Foundry (Anvil, Forge, Cast)
-- Python 3 + web3
-- nmap, netcat, socat, jq
+# Temp
+/tmp/
+*.log
 
-## License
-MIT
+# IDE
+.vscode/
+.idea/

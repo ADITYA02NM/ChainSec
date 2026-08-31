@@ -1,7 +1,7 @@
-═══════════════════════════════════════════════════════
+══════════════════════════════════════════════════════
    ChainSec — Blockchain CTF Lab
-   10 Challenges · 3 Phases · 10 Flags
-═══════════════════════════════════════════════════════
+   5 Contracts · 10 Flags · 3 Phases
+══════════════════════════════════════════════════════
 
 BEFORE STARTING:
   1. Open terminal
@@ -11,88 +11,89 @@ BEFORE STARTING:
   5. Wait for "ChainSec is READY" message
 
 RPC:    http://localhost:8545
-Chain:  ID 1337
-Tool:   cast call <CONTRACT> "getFlag(uint256)" <INDEX> --rpc-url http://localhost:8545
+Chain:  ID 31337
+Tool:   cast call <CONTRACT> "getFlag(uint256)(string)" <INDEX> --rpc-url http://localhost:8545
 
-═══════════════════════════════════════════════════════
- PHASE 1 — Fundamentals                          [4 CTFs]
-═══════════════════════════════════════════════════════
+══════════════════════════════════════════════════════
+ PHASE 1 — Free Flags                              [5 Flags]
+══════════════════════════════════════════════════════
 
-[1-1] Key Derivation
+[1] AccessControl — Flag 0
   Difficulty: ★☆☆☆☆
-  Tools:      cast
-  Goal:       Derive Account #4's private key from the mnemonic, call getFlag(0)
-  Hint:       challenges/phase1/01-key-derivation/hint.md
+  Tools:      cast call
+  Goal:       Call getFlag(0) on AccessControlVulnerable
+  Flag:       FLAG{bypass_artist}
 
-[1-2] Transaction Forensics
+[2] Overflow — Flag 0
+  Difficulty: ★☆☆☆☆
+  Tools:      cast call
+  Goal:       Call getFlag(0) on OverflowVulnerable
+  Flag:       FLAG{overflow_master}
+
+[3] Reentrancy — Flag 0
+  Difficulty: ★☆☆☆☆
+  Tools:      cast call
+  Goal:       Call getFlag(0) on ReentrancyVulnerable
+  Flag:       FLAG{reentrancy_king}
+
+[4] FlashLoan — Flag 0
+  Difficulty: ★☆☆☆☆
+  Tools:      cast call
+  Goal:       Call getFlag(0) on FlashLoanVulnerable
+  Flag:       FLAG{flash_borrower}
+
+[5] SimpleToken — Flag 0
+  Difficulty: ★☆☆☆☆
+  Tools:      cast call
+  Goal:       Call getTokenFlag(0) on SimpleToken
+  Flag:       FLAG{token_hacker}
+
+══════════════════════════════════════════════════════
+ PHASE 2 — Exploitation                             [5 Flags]
+══════════════════════════════════════════════════════
+
+[6] AccessControl — Flag 1
   Difficulty: ★★☆☆☆
-  Tools:      cast, python3
-  Goal:       Find the suspicious tx, decode its calldata, call getFlag(1)
-  Hint:       challenges/phase1/02-tx-forensics/hint.md
+  Tools:      cast send, cast call
+  Goal:       Exploit missing access control on changeOwner()
+  Lock:       "Not owner" (must be contract owner)
+  Flag:       FLAG{admin_abuse}
 
-[1-3] Gas Optimizer
-  Difficulty: ★★☆☆☆
-  Tools:      cast
-  Goal:       Find the cheapest way to write to the contract, call getFlag(2)
-  Hint:       challenges/phase1/03-gas-optimizer/hint.md
-
-[1-4] Contract Reader
+[7] Overflow — Flag 1
   Difficulty: ★★★☆☆
-  Tools:      cast, python3
-  Goal:       Read hidden state from deployment, call getFlag(3)
-  Hint:       challenges/phase1/04-contract-reader/hint.md
+  Tools:      cast send, cast call
+  Goal:       Trigger uint8 overflow in mint() unchecked block
+  Lock:       "No overflow triggered yet"
+  Flag:       FLAG{integer_overflow}
 
-═══════════════════════════════════════════════════════
- PHASE 2 — Security Audit                         [3 CTFs]
-═══════════════════════════════════════════════════════
-
-[2-1] Private Key Recovery
-  Difficulty: ★★★☆☆
-  Tools:      cast, python3
-  Goal:       Crack a hash on-chain, recover the key, call getFlag(4)
-  Hint:       challenges/phase2/05-key-recovery/hint.md
-
-[2-2] Phishing Detection
-  Difficulty: ★★★☆☆
-  Tools:      cast, forge inspect, python3
-  Goal:       Analyze the FakeToken contract, find its backdoor, call getFlag(5)
-  Hint:       challenges/phase2/06-phishing-detect/hint.md
-
-[2-3] Fund Tracing
-  Difficulty: ★★★★☆
-  Tools:      cast, python3
-  Goal:       Trace 10 ETH through 5 wallets, find the end, call getFlag(6)
-  Hint:       challenges/phase2/07-fund-tracing/hint.md
-
-═══════════════════════════════════════════════════════
- PHASE 3 — Exploitation                           [3 CTFs]
-═══════════════════════════════════════════════════════
-
-[3-1] Reentrancy Attack
+[8] Reentrancy — Flag 1
   Difficulty: ★★★★☆
   Tools:      forge create, cast send, Solidity
-  Goal:       Deploy attacker contract, drain the bank, call getFlag(7)
-  Hint:       challenges/phase3/08-reentrancy/hint.md
+  Goal:       Deploy attacker contract, drain all ETH via reentrancy
+  Lock:       "Contract not drained" (balance must be 0)
+  Flag:       FLAG{flash_drainer}
 
-[3-2] Access Control Bypass
+[9] FlashLoan — Flag 1
   Difficulty: ★★★★☆
-  Tools:      cast, forge inspect, Solidity
-  Goal:       Find the logic flaw in authorization, extract funds, call getFlag(8)
-  Hint:       challenges/phase3/09-access-control/hint.md
+  Tools:      cast send, cast call
+  Goal:       Manipulate spot oracle price by depositing tokens
+  Lock:       "Oracle not manipulated" (price must differ from initial)
+  Flag:       FLAG{oracle_manipulator}
 
-[3-3] Flash Loan Exploit
-  Difficulty: ★★★★★
-  Tools:      forge create, forge script, Solidity
-  Goal:       Flash loan + oracle manipulation in one tx, call getFlag(9)
-  Hint:       challenges/phase3/10-flashloan/hint.md
+[10] SimpleToken — Flag 1
+  Difficulty: ★★★☆☆
+  Tools:      cast send, cast call
+  Goal:       Transfer all VTKN tokens to zero out your balance
+  Lock:       "Still have tokens" (balance must be 0)
+  Flag:       FLAG{token_drainer}
 
-═══════════════════════════════════════════════════════
+══════════════════════════════════════════════════════
  GETTING FLAGS:
-  cast call <CONTRACT> "getFlag(uint256)" <INDEX> --rpc-url http://localhost:8545
-  Index 0-9 = Labs 1-1 through 3-3
-═══════════════════════════════════════════════════════
+  cast call <CONTRACT> "getFlag(uint256)(string)" <INDEX> --rpc-url http://localhost:8545
+  SimpleToken uses getTokenFlag() instead of getFlag()
+══════════════════════════════════════════════════════
 
 STOPPING:
-  ./stop.sh        — stops the blockchain
+  ./stop.sh        — stops the Hardhat node
   ./status.sh      — check if running
   ./start.sh       — restart without reinstall

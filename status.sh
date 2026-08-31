@@ -7,29 +7,35 @@ echo "════════════════════════�
 echo "  ChainSec Status"
 echo "════════════════════════════════════════════"
 
-# Check Anvil
-if cast block-number --rpc-url "$RPC" >/dev/null 2>&1; then
-  BLOCK=$(cast block-number --rpc-url "$RPC")
-  echo "  Anvil:     ✅ RUNNING (block: $BLOCK)"
+# Check Hardhat node
+if curl -s "$RPC" -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' \
+  2>/dev/null | grep -q "result"; then
+  BLOCK=$(curl -s "$RPC" -X POST \
+    -H "Content-Type: application/json" \
+    -d '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}' \
+    2>/dev/null | grep -oP '"result":"0x\K[0-9a-fA-F]+')
+  BLOCK_DEC=$((16#$BLOCK))
+  echo "  Hardhat:   RUNNING (block: $BLOCK_DEC)"
 else
-  echo "  Anvil:     ❌ STOPPED"
+  echo "  Hardhat:   STOPPED"
   echo "  Run ./run.sh to start"
   exit 0
 fi
 
-# Check contract
-if [ -f /tmp/chainsec_address.txt ]; then
-  ADDR=$(cat /tmp/chainsec_address.txt)
-  echo "  Contract:  ✅ $ADDR"
-
-  # Test flag retrieval
-  FLAG0=$(cast call "$ADDR" "getFlag(uint256)" 0 --rpc-url "$RPC" 2>/dev/null || echo "error")
-  echo "  Flag 0:    $FLAG0"
+# Check deploy log for contract addresses
+if [ -f /tmp/chainsec-deploy.log ]; then
+  echo ""
+  echo "  Contract Addresses:"
+  grep -oP '(SimpleToken|FlashLoan|Reentrancy|Overflow|AccessControl):\s*0x[a-fA-F0-9]+' /tmp/chainsec-deploy.log | while IFS=: read -r name addr; do
+    echo "    $name: $addr"
+  done
 else
-  echo "  Contract:  ❌ NOT DEPLOYED"
+  echo "  Contracts: NOT DEPLOYED (no deploy log found)"
 fi
 
 echo ""
 echo "  RPC: $RPC"
-echo "  Chain ID: 1337"
+echo "  Chain ID: 31337"
 echo ""

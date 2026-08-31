@@ -2,140 +2,133 @@
 
 **Name:** _______________
 **Date:** _______________
-**Machine:** Debian 13 — ChainSec Lab
 
 ---
 
-## Phase 1 — Fundamentals
+## Phase 1 — Free Flags
 
-### Lab 1-1: Key Derivation
+### AccessControl Flag 0
 - **Flag:** `FLAG{_______________}`
 - **Time spent:** ___min
 - **Tools used:** _______________
-- **Approach (2-3 sentences):**
-  _______________________________________________
-  _______________________________________________
+- **How I got it:** _______________
+
+---
+
+### Overflow Flag 0
+- **Flag:** `FLAG{_______________}`
+- **Time spent:** ___min
+- **Tools used:** _______________
+- **How I got it:** _______________
+
+---
+
+### Reentrancy Flag 0
+- **Flag:** `FLAG{_______________}`
+- **Time spent:** ___min
+- **Tools used:** _______________
+- **How I got it:** _______________
+
+---
+
+### FlashLoan Flag 0
+- **Flag:** `FLAG{_______________}`
+- **Time spent:** ___min
+- **Tools used:** _______________
+- **How I got it:** _______________
+
+---
+
+### SimpleToken Flag 0
+- **Flag:** `FLAG{_______________}`
+- **Time spent:** ___min
+- **Tools used:** _______________
+- **How I got it:** _______________
+
+---
+
+## Phase 2 — Exploitation
+
+### AccessControl Flag 1 — Admin Abuse
+- **Flag:** `FLAG{_______________}`
+- **Time spent:** ___min
+- **Tools used:** _______________
+- **Vulnerability found:** _______________
+- **Exploit steps:** _______________
+  1. _______________
+  2. _______________
+  3. _______________
 - **Screenshot:**
 
 ---
 
-### Lab 1-2: Transaction Forensics
+### Overflow Flag 1 — Integer Overflow
 - **Flag:** `FLAG{_______________}`
 - **Time spent:** ___min
 - **Tools used:** _______________
-- **Approach (2-3 sentences):**
-  _______________________________________________
-  _______________________________________________
+- **Vulnerability found:** _______________
+- **Exploit steps:** _______________
+  1. _______________
+  2. _______________
+  3. _______________
 - **Screenshot:**
 
 ---
 
-### Lab 1-3: Gas Optimizer
+### Reentrancy Flag 1 — Flash Drainer
 - **Flag:** `FLAG{_______________}`
 - **Time spent:** ___min
 - **Tools used:** _______________
-- **Approach (2-3 sentences):**
-  _______________________________________________
-  _______________________________________________
+- **Vulnerability found:** _______________
+- **Attacker contract address:** _______________
+- **Exploit steps:** _______________
+  1. _______________
+  2. _______________
+  3. _______________
 - **Screenshot:**
 
 ---
 
-### Lab 1-4: Contract Reader
+### FlashLoan Flag 1 — Oracle Manipulator
 - **Flag:** `FLAG{_______________}`
 - **Time spent:** ___min
 - **Tools used:** _______________
-- **Approach (2-3 sentences):**
-  _______________________________________________
-  _______________________________________________
+- **Vulnerability found:** _______________
+- **Exploit steps:** _______________
+  1. _______________
+  2. _______________
+  3. _______________
 - **Screenshot:**
 
 ---
 
-## Phase 2 — Security Audit
-
-### Lab 2-1: Private Key Recovery
+### SimpleToken Flag 1 — Token Drainer
 - **Flag:** `FLAG{_______________}`
 - **Time spent:** ___min
 - **Tools used:** _______________
-- **Approach (2-3 sentences):**
-  _______________________________________________
-  _______________________________________________
-- **Screenshot:**
-
----
-
-### Lab 2-2: Phishing Detection
-- **Flag:** `FLAG{_______________}`
-- **Time spent:** ___min
-- **Tools used:** _______________
-- **Approach (2-3 sentences):**
-  _______________________________________________
-  _______________________________________________
-- **Screenshot:**
-
----
-
-### Lab 2-3: Fund Tracing
-- **Flag:** `FLAG{_______________}`
-- **Time spent:** ___min
-- **Tools used:** _______________
-- **Approach (2-3 sentences):**
-  _______________________________________________
-  _______________________________________________
-- **Screenshot:**
-
----
-
-## Phase 3 — Exploitation
-
-### Lab 3-1: Reentrancy Attack
-- **Flag:** `FLAG{_______________}`
-- **Time spent:** ___min
-- **Tools used:** _______________
-- **Approach (2-3 sentences):**
-  _______________________________________________
-  _______________________________________________
-- **Screenshot:**
-
----
-
-### Lab 3-2: Access Control Bypass
-- **Flag:** `FLAG{_______________}`
-- **Time spent:** ___min
-- **Tools used:** _______________
-- **Approach (2-3 sentences):**
-  _______________________________________________
-  _______________________________________________
-- **Screenshot:**
-
----
-
-### Lab 3-3: Flash Loan Exploit
-- **Flag:** `FLAG{_______________}`
-- **Time spent:** ___min
-- **Tools used:** _______________
-- **Approach (2-3 sentences):**
-  _______________________________________________
-  _______________________________________________
+- **Vulnerability found:** _______________
+- **Exploit steps:** _______________
+  1. _______________
+  2. _______________
+  3. _______________
 - **Screenshot:**
 
 ---
 
 ## Summary
 
-| Lab | Flag | Time | Difficulty (1-5) |
-|-----|------|------|-------------------|
-| 1-1 Key Derivation | | | |
-| 1-2 Transaction Forensics | | | |
-| 1-3 Gas Optimizer | | | |
-| 1-4 Contract Reader | | | |
-| 2-1 Private Key Recovery | | | |
-| 2-2 Phishing Detection | | | |
-| 2-3 Fund Tracing | | | |
-| 3-1 Reentrancy Attack | | | |
-| 3-2 Access Control Bypass | | | |
-| 3-3 Flash Loan Exploit | | | |
+| Challenge | Flag | Time | Difficulty (1-5) |
+|-----------|------|------|-------------------|
+| AccessControl Flag 0 | | | |
+| Overflow Flag 0 | | | |
+| Reentrancy Flag 0 | | | |
+| FlashLoan Flag 0 | | | |
+| SimpleToken Flag 0 | | | |
+| AccessControl Flag 1 | | | |
+| Overflow Flag 1 | | | |
+| Reentrancy Flag 1 | | | |
+| FlashLoan Flag 1 | | | |
+| SimpleToken Flag 1 | | | |
 
 **Total time:** ___min
 **Flags captured:** ___/10
